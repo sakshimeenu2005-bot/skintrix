@@ -1,0 +1,582 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Skintrix - Premium Mint</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background: linear-gradient(to right, #ecf39e, #d8f3dc);
+color:#2f4f4f;
+transition:0.4s;
+}
+
+body.dark{
+background: linear-gradient(to right, #ecf39e, #d8f3dc);
+color:white;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+background:rgba(255,255,255,0.7);
+}
+
+
+button{
+padding:10px 20px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+font-weight:500;
+background:#5ed3b7;
+color:white;
+margin:5px;
+}
+
+button:hover{
+background:#3bbfa3;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 60px;
+flex-wrap:wrap;
+}
+
+.hero-text{max-width:500px;}
+
+.hero h1{font-size:50px;}
+
+.highlight{color:#3bbfa3;}
+
+.hero-images{display:flex;gap:20px;}
+
+.hero-images img{
+width:380px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.products{
+padding:60px;
+display:flex;
+gap:30px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+width:220px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.dashboard{
+display:none;
+text-align:center;
+padding:80px 20px;
+}
+
+.cart-section{
+display:none;
+padding:80px 20px;
+text-align:center;
+}
+
+.login-popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.4);
+justify-content:center;
+align-items:center;
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:20px;
+width:320px;
+}
+
+.login-box input,
+.login-box select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+/* SECTION */
+.skin-type {
+    text-align: center;
+    padding: 60px 10%;
+    background: #f5f5f5;
+}
+
+/* HEADINGS */
+.skin-type h2 {
+    font-size: 22px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.skin-type h1 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* CONTAINER */
+.skin-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* CONTAINER */
+.skin-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.skin-card {
+    flex: 1;
+    min-width: 200px;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;   /* IMPORTANT */
+    position: relative;
+}
+
+/* IMAGE */
+.skin-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXT ON IMAGE */
+.skin-card p {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-weight: 600;
+    background: rgba(0,0,0,0.4);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+/* CLIENT SECTION */
+.clients {
+    padding: 60px 10%;
+    text-align: center;
+   background: linear-gradient(to right, #ecf39e, #d8f3dc);
+}
+
+/* CONTAINER → MAKE HORIZONTAL */
+.client-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap; /* mobile friendly */
+}
+/* IMAGE → CIRCLE */
+.client-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;   /* 🔥 THIS MAKES CIRCLE */
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+.client-card p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.client-card h4 {
+    color: #2e7d32;
+}
+
+.footer{
+background:linear-gradient(180deg,#3bbfa3,#2f7f72);
+color:white;
+padding:30px 220px;
+margin-top:100px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:40px;
+}
+
+.footer a{
+display:block;
+text-decoration:none;
+color:white;
+margin-bottom:10px;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+}
+.side-panel{
+    position: fixed;
+    top: 0;
+    right: -300px;   /* hidden */
+    width: 300px;
+    height: 100%;
+    background: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: 0.4s ease;
+}
+
+.full-panel{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: white;
+    z-index: 1000;
+
+    display: none;   /* hidden initially */
+    padding: 40px;
+}
+</style>
+</head>
+<body>
+</div>
+<div class="navbar">
+<div class="logo">Skintrix ✨</div>
+
+<div>
+<button onclick="toggleMode()">🌙 Mode</button>
+<button onclick="openLogin()">Sign In</button>
+<button onclick="logout()">Logout</button>
+<button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+</div>
+</div>
+
+<div class="hero" id="homeSection">
+
+<div class="hero-text">
+<h1>Skincare that <span class="highlight">glows with you.</span></h1>
+<p>Discover your perfect routine with our personalized skin analysis.</p>
+<br>
+</div>
+
+<div class="hero-images">
+ <img src="image/front.jpg" alt="">
+</div>
+<!-- SKIN TYPE -->
+<section class="skin-type">
+    <h1>Shop By Skin Type</h1>
+
+    <div class="skin-container">
+        <div class="skin-card">
+            <img src="image/oily.jpg">
+            <p>Oily Skin</p>
+        </div>
+
+        <div class="skin-card">
+            <img src="image/dry.jpg">
+            <p>Dry Skin</p>
+        </div>
+
+        <div class="skin-card">
+            <img src="image/sensitive.jpg">
+            <p>Sensitive Skin</p>
+        </div>
+
+        <div class="skin-card">
+            <img src="image/combination.jpg">
+            <p>Combination Skin</p>
+        </div>
+    </div>
+</section>
+<!-- 🔹 CLIENT TESTIMONIALS -->
+     <section class="clients">
+        <h2>What Our Clients Say</h2>
+         <div class="client-container">
+          <!-- CARD 1 -->
+           <div class="client-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+             <p>"My skin feels hydrated and healthy. Skintrix actually works!"</p> 
+             <h4>Riya Sharma</h4>
+              </div>
+               <!-- CARD 2 -->
+                <div class="client-card">
+                 <img src="https://randomuser.me/api/portraits/women/68.jpg">
+                  <p>"Best serum I’ve used. Lightweight and dermatologist
+approved."</p> 
+<h4>Ananya Verma</h4>
+ </div> 
+ <!-- CARD 3 -->
+  <div class="client-card"> 
+    <img src="https://randomuser.me/api/portraits/men/32.jpg"> 
+    <p>"My acne reduced within weeks. Highly recommend Skintrix."</p> 
+    <h4>Rahul Mehta</h4> 
+</div>
+
+<div class="dashboard" id="dashboard">
+
+<h2>Welcome <span id="userEmail"></span> 💚</h2>
+<h3>Your Skin Type: <span id="userSkin"></span></h3>
+
+<h2 style="margin-top:40px;">Recommended For You</h2>
+
+<div class="products" id="recommendedProducts"></div>
+
+<h3 style="margin-top:30px;">Your Cart Items: <span id="dashboardCart">0</span></h3>
+
+</div>
+
+<div class="cart-section" id="cartSection">
+
+<h2>Your Cart 🛒</h2>
+
+<div id="cartItems" class="products"></div>
+
+<button onclick="closeCart()">Close Cart</button>
+
+</div>
+
+<div class="login-popup" id="loginPopup" onclick="outsideClick(event)">
+
+<div class="login-box">
+
+<div style="display:flex;justify-content:space-between;">
+<h3>Login</h3>
+<span style="cursor:pointer;" onclick="closeLogin()">✖</span>
+</div>
+
+<input type="email" id="emailInput" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<select id="skinType">
+<option value="">Select Skin Type</option>
+<option>Oily</option>
+<option>Dry</option>
+<option>Combination</option>
+<option>Wrinkles</option>
+<option>Dehydrated skin</option>
+</select>
+
+<button onclick="login()">Login</button>
+
+<button onclick="closeLogin()" style="background:#ddd;color:black;margin-top:10px;">
+Cancel
+</button>
+
+</div>
+</div>
+
+<div class="footer">
+
+<div class="footer-container">
+
+<div>
+<h3>Shop</h3>
+<a href="#">Cleansers</a>
+<a href="#">Moisturizers</a>
+<a href="#">Serums</a>
+<a href="#">Toner</a>
+<a href="#">Sunscream</a>
+</div>
+
+<div>
+<h3>Help</h3>
+<a href="#">Contact</a>
+<a href="#">FAQ</a>
+<a href="#">Terms And Condition </a>
+<a href="#">About Us</a>
+</div>
+
+<div>
+<h3>Newsletter</h3>
+<input type="email" placeholder="Your email" style="padding:10px;border-radius:20px;border:none;">
+<button style="margin-top:10px;">Subscribe</button>
+</div>
+ 
+</div>
+</div>
+
+<div class="footer-bottom">© 2026 Skintrix</div>
+
+</div>
+
+<script>
+
+let cart=0;
+let cartItems=[];
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+function openLogin(){
+document.getElementById("loginPopup").style.display="flex";
+}
+
+function closeLogin(){
+document.getElementById("loginPopup").style.display="none";
+}
+
+function outsideClick(e){
+if(e.target.id==="loginPopup"){closeLogin();}
+}
+
+function logout(){
+document.getElementById("dashboard").style.display="none";
+document.getElementById("homeSection").style.display="flex";
+}
+
+function openCart(){
+document.getElementById("cartSection").style.display="block";
+document.getElementById("dashboard").style.display="none";
+}
+
+function closeCart(){
+document.getElementById("cartSection").style.display="none";
+document.getElementById("dashboard").style.display="block";
+}
+
+function addToCart(name,img){
+
+cart++;
+cartItems.push({name,img});
+
+document.getElementById("cartCount").innerText=cart;
+document.getElementById("dashboardCart").innerText=cart;
+
+renderCart();
+}
+
+function renderCart(){
+
+let container=document.getElementById("cartItems");
+container.innerHTML="";
+
+cartItems.forEach(item=>{
+
+container.innerHTML+=`
+
+<div class="card">
+<img src="${item.img}">
+<h4>${item.name}</h4>
+</div>
+
+`;
+
+});
+}
+
+function login(){
+
+let email=document.getElementById("emailInput").value;
+let type=document.getElementById("skinType").value;
+
+if(email=="" || type==""){
+alert("Please enter email and skin type");
+return;
+}
+
+closeLogin();
+
+document.getElementById("homeSection").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("userEmail").innerText=email;
+document.getElementById("userSkin").innerText=type;
+
+showProducts(type);
+}
+
+function showProducts(type){
+
+let container=document.getElementById("recommendedProducts");
+container.innerHTML="";
+
+let products=[
+{type:"Oily",name:"Salicylic Acid Cleanser",img:"image/salicylic.jpg"},
+{type:"Oily",name:"No More Oily Skin Kit",img:"image/derma.jpg"},
+{type:"Oily",name:"SkinKraft",img:"image/skin.jpg"},
+{type:"Oily",name:"Skin Clarifying Jamun Serum",img:"image/oilyserum.jpg"},
+{type:"Oily",name:"Niacinamide Face Toner",img:"image/oilytoner.jpg"},
+
+{type:"Dry",name:"Ceramide Moisturizer",img:"image/ceramide.jpg"},
+{type:"Dry",name:"Dry Skin Combo",img:"image/cetaphil.jpg"},
+{type:"Dry",name:"Claytox Cleanser",img:"image/drycleanser.jpg"},
+{type:"Dry",name:"Hyaluronic Acid Serum",img:"image/dryserum.jpg"},
+{type:"Dry",name:"PLIX Toner",img:"image/drytoner.jpg"},
+
+{type:"Sensitive",name:"Soothing Aloe Gel",img:"image/aloe.jpg"},
+{type:"Sensitive",name:"Gentle Cleanser",img:"image/cleanser.jpg"},
+
+{type:"Combination",name:"Balancing Toner",img:"image/toner.jpg"},
+{type:"Combination",name:"Salicylic Face Wash",img:"image/face.jpg"},
+
+{type:"Wrinkles",name:"Double Shot Serum",img:"image/serum.jpg"},
+{type:"Wrinkles",name:"Anti Aging Combo",img:"image/combo.jpg"},
+{type:"Wrinkles",name:"Age Control Combo",img:"image/contol.jpg"},
+
+{type:"Dehydrated skin",name:"Hydrating Serum",img:"image/body.jpg"},
+{type:"Dehydrated skin",name:"Glycerin Cream",img:"image/cream.jpg"},
+{type:"Dehydrated skin",name:"Korean Red Rice Combo",img:"image/redcombo.jpg"},
+{type:"Dehydrated skin",name:" Rice Water Hydrating Toner",img:"image/dtoner.jpg"},
+];
+
+products.forEach(p=>{
+if(p.type===type){
+
+container.innerHTML+=`
+<div class="card">
+<img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03'">
+<h4>${p.name}</h4>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+`;
+
+}
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```
